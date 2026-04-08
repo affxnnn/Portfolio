@@ -1,0 +1,84 @@
+╔══════════════════════════════════════════════════════╗
+║              DATA CLEANING LOG                       ║
+║  Generated : 2026-04-08  20:01:23                     ║
+╚══════════════════════════════════════════════════════╝
+
+───────────────────────────────────────────────────────
+  STEP 1 — LOAD DATA
+───────────────────────────────────────────────────────
+  • Loaded 'sample_dirty_data.csv'  →  15 rows × 9 columns
+  • Columns detected: ['CustomerID', 'Full Name', '   Age', 'Email', 'Phone', 'Purchase Date', 'Amount Spent', 'Category', 'Rating']
+
+───────────────────────────────────────────────────────
+  STEP 2 — STANDARDISE COLUMN NAMES
+───────────────────────────────────────────────────────
+  • Renamed  'CustomerID'  →  'customerid'
+  • Renamed  'Full Name'  →  'full_name'
+  • Renamed  '   Age'  →  'age'
+  • Renamed  'Email'  →  'email'
+  • Renamed  'Phone'  →  'phone'
+  • Renamed  'Purchase Date'  →  'purchase_date'
+  • Renamed  'Amount Spent'  →  'amount_spent'
+  • Renamed  'Category'  →  'category'
+  • Renamed  'Rating'  →  'rating'
+
+───────────────────────────────────────────────────────
+  STEP 3 — NORMALISE NULL SENTINELS
+───────────────────────────────────────────────────────
+  • Null sentinels converted to NaN: 0 extra cells
+  • Total NaN cells after normalisation: 14
+
+───────────────────────────────────────────────────────
+  STEP 4 — FIX DATA TYPES
+───────────────────────────────────────────────────────
+  • [numeric] 'age': str → float64  (3 non-numeric value(s) coerced to NaN)
+  • [numeric] 'amount_spent': float64 → float64  (3 non-numeric value(s) coerced to NaN)
+  • [numeric] 'rating': float64 → float64  (2 non-numeric value(s) coerced to NaN)
+  • [date]    'purchase_date': parsed to datetime  (6 unparseable value(s) → NaN)
+
+───────────────────────────────────────────────────────
+  STEP 5 — HANDLE MISSING VALUES
+───────────────────────────────────────────────────────
+  • 'full_name': DROPPED 2 row(s) with missing values
+  • 'age': IMPUTED 3 missing value(s) using median → 34.0
+  • 'email': FILLED 1 missing value(s) with 'unknown'
+  • 'phone': FILLED 2 missing value(s) with 'not_provided'
+  • 'purchase_date': FILLED 5 missing value(s) with '2024-01-01 00:00:00'
+  • 'amount_spent': IMPUTED 2 missing value(s) using mean → 280.1127
+  • 'category': no missing values — skipped
+  • 'rating': IMPUTED 2 missing value(s) using mean → 4.2273
+  • Rows removed during missing-value handling: 2
+
+───────────────────────────────────────────────────────
+  STEP 6 — REMOVE DUPLICATES
+───────────────────────────────────────────────────────
+  • Duplicate rows removed: 0  (from 13 → 13 rows)
+
+───────────────────────────────────────────────────────
+  STEP 7 — STANDARDISE STRING VALUES
+───────────────────────────────────────────────────────
+  • 'full_name': applied Title Case
+  • 'category': standardised to Title Case
+  • 'email': converted to lowercase
+
+───────────────────────────────────────────────────────
+  CLEANING SUMMARY
+───────────────────────────────────────────────────────
+  • Original shape  : 15 rows × 9 cols
+  • Final shape     : 13 rows × 9 cols
+  • Rows removed    : 2
+  • Remaining NaNs  : 0
+  • No NaN values remain in the dataset ✓
+  • 
+Column dtypes:
+  •     customerid           int64
+  •     full_name            str
+  •     age                  float64
+  •     email                str
+  •     phone                str
+  •     purchase_date        datetime64[us]
+  •     amount_spent         float64
+  •     category             str
+  •     rating               float64
+  • 
+Cleaned dataset saved → 'cleaned_data.csv'

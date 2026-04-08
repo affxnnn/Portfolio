@@ -1,0 +1,16 @@
+CustomerID,Full Name,   Age,Email,Phone,Purchase Date,Amount Spent,Category,Rating
+1,Alice Johnson,28,alice@email.com,+1-555-0101,2024-01-15,250.00,Electronics,4.5
+2,Bob Smith,,bob@email.com,5550102,January 20 2024,175.50,Clothing,3.8
+3,Alice Johnson,28,alice@email.com,+1-555-0101,2024-01-15,250.00,Electronics,4.5
+4,Carol White,35,carol@email.com,,2024/02/01,320.75,Electronics,
+5,,42,dave@email.com,+1-555-0104,15-03-2024,N/A,Books,4.1
+6,Eve Black,N/A,eve@email.com,+1-555-0105,2024-03-20,99.99,clothing,3.5
+7,Frank Green,55,frank@email.com,+1-555-0106,,410.00,BOOKS,5.0
+8,Grace Lee,29,,+1-555-0107,2024-04-10,220.00,Electronics,4.2
+9,Henry Brown,38,henry@email.com,+1-555-0108,2024-04-22,NULL,Clothing,2.9
+10,Ivy Clark,hundred,ivy@email.com,+1-555-0109,2024-05-05,155.00,Books,4.7
+11,Jack Davis,31,jack@email.com,+1-555-0110,2024-05-18,390.00,electronics,4.0
+12,,27,mary@email.com,+1-555-0111,2024-06-01,85.00,,3.3
+13,Nancy Adams,60,nancy@email.com,+1-555-0112,2024/06/15,500.00,Clothing,4.8
+14,Oscar Hill,33,oscar@email.com,,June 28 2024,N/A,Books,
+15,Paula Scott,45,paula@email.com,+1-555-0114,2024-07-10,310.00,Electronics,4.6
